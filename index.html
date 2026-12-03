@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rowena Cubillas - BS Information Technology Student Portfolio">
+    <title>Rowena Cubillas | Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="#home" class="logo">RC<span>.</span></a>
+
+            <ul id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button id="menu-toggle" type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <div id="loading-message" role="status">
+            Loading portfolio...
+        </div>
+
+        <div id="error-message" role="alert" hidden>
+            Unable to load portfolio data. Please try again later.
+        </div>
+
+        <div id="portfolio-content" hidden>
+
+            <section id="home">
+                <div id="hero-content"></div>
+            </section>
+
+            <section id="about">
+                <div id="about-content"></div>
+            </section>
+
+            <section id="skills">
+                <div id="skills-content"></div>
+            </section>
+
+            <section id="projects">
+                <div id="projects-content"></div>
+            </section>
+
+            <section id="education">
+                <div id="education-content"></div>
+            </section>
+
+            <section id="contact">
+                <div id="contact-content"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div id="footer-content"></div>
+    </footer>
+
+</body>
+</html>

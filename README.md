@@ -58,7 +58,7 @@ Cubillas_Rowena_IT110Portfolio/
 ## Links
 
 - **Live Website:** https://wena8.github.io/Portfolio/
-- **GitHub Repository:** https://github.com/wena8/Portfolio
+- **GitHub Repository:** https://github.com/wena8/Cubillas_Rowena_Portfolio
 
 ## Deployment
 

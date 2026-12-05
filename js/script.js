@@ -1,374 +1,256 @@
 
-// ==========================================
-// 1. HELPER FUNCTIONS
-// ==========================================
+"use strict";
 
-function escapeHTML(value = "") {
-    return String(value).replace(/[&<>"']/g, character => {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
+/* ===== 1. HELPERS ===== */
+const get = id => document.getElementById(id);
 
-        return entities[character];
-    });
+// Makes text safe to display in HTML
+function clean(value = "") {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 }
 
-function safeLink(url) {
-    const value = String(url || "").trim();
-
-    if (/^https?:\/\//i.test(value)) {
-        return value;
-    }
-
-    return "";
+// Creates a link that opens in a new tab
+function externalLink(url, content, className = "") {
+    return `<a href="${clean(url)}" class="${className}" target="_blank" rel="noopener noreferrer">${content}</a>`;
 }
 
-// ==========================================
-// 2. HERO SECTION
-// ==========================================
+function icon(shapes) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
+}
 
-function renderHero(personalInfo) {
-    const heroContent = document.getElementById("hero-content");
+const CAP_ICON = icon('<path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3.5 2.5 8.5 2.5 12 0v-5"/><path d="M22 10v6"/>');
+const EMAIL_ICON = icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>');
+const LINK_ICON = icon('<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>');
 
-    heroContent.innerHTML = `
-        <div class="hero-text">
-            <p class="hero-greeting">Hello, I'm</p>
-            <h1>${escapeHTML(personalInfo.name)}</h1>
-            <h2>${escapeHTML(personalInfo.title)}</h2>
-            <p>${escapeHTML(personalInfo.tagline)}</p>
+/* ===== 2. RENDER FUNCTIONS ===== */
 
-            <div class="hero-buttons">
-                <a href="#projects" class="hero-button">
-                    View My Projects
-                </a>
-                <a href="#contact" class="hero-link">
-                    Contact Me
-                </a>
-            </div>
-        </div>
+function renderHero(info) {
+    document.title = `${info.name} | Portfolio`;
+    get("logo").textContent = info.name;
+    document.querySelector('meta[name="description"]').content = `${info.name} - ${info.title} Portfolio`;
 
-        <div class="hero-image">
-            <img src="${escapeHTML(personalInfo.profileImage)}"
-                 alt="Portrait of ${escapeHTML(personalInfo.name)}">
+    get("hero-text").innerHTML = `
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1>${clean(info.name)}</h1>
+        <p class="hero-title">${clean(info.title)}</p>
+        <p>${clean(info.tagline)}</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
         </div>
     `;
 }
-
-// ==========================================
-// 3. ABOUT SECTION
-// ==========================================
-
-function renderAbout(personalInfo) {
-    const aboutContent = document.getElementById("about-content");
-
-    aboutContent.innerHTML = `
-        <h2>About Me</h2>
-        <p>${escapeHTML(personalInfo.about)}</p>
-    `;
-}
-
-// ==========================================
-// 4. SKILLS SECTION
-// ==========================================
-
-function renderSkills(skills) {
-    const skillsContent = document.getElementById("skills-content");
-
-    skillsContent.innerHTML = `
-        <h2>My Skills</h2>
-
-        <div class="skills-grid">
-            ${skills.map(category => `
-                <article class="skill-card">
-                    <h3>${escapeHTML(category.category)}</h3>
-
-                    <ul>
-                        ${category.items.map(skill => `
-                            <li>${escapeHTML(skill)}</li>
-                        `).join("")}
-                    </ul>
-                </article>
-            `).join("")}
-        </div>
-    `;
-}
-
-// ==========================================
-// 5. PROJECTS SECTION
-// ==========================================
-
-function renderProjects(projects) {
-    const projectsContent = document.getElementById("projects-content");
-
-    projectsContent.innerHTML = `
-        <h2>My Projects</h2>
-
-        <input
-            type="search"
-            id="project-search"
-            placeholder="Search projects..."
-            aria-label="Search projects by title or technology"
-        >
-
-        <p id="project-count" aria-live="polite"></p>
-
-        <div id="projects-grid" class="projects-grid"></div>
-    `;
-
-    const searchInput = document.getElementById("project-search");
-
-    function displayProjects(searchTerm = "") {
-        const filteredProjects = projects.filter(project => {
-            const searchableText = [
-                project.title,
-                project.description,
-                ...(project.technologies || [])
-            ].join(" ").toLowerCase();
-
-            return searchableText.includes(searchTerm.toLowerCase());
-        });
-
-        const projectsGrid = document.getElementById("projects-grid");
-        const projectCount = document.getElementById("project-count");
-
-        projectCount.textContent =
-            `Showing ${filteredProjects.length} of ${projects.length} projects`;
-
-        if (filteredProjects.length === 0) {
-            projectsGrid.innerHTML = `
-                <p class="no-results">No matching projects found.</p>
-            `;
-            return;
-        }
-
-        projectsGrid.innerHTML = filteredProjects.map(project => {
-            const projectLink = safeLink(project.link);
-
-            return `
-                <article class="project-card">
-                    <img
-                        src="${escapeHTML(project.image)}"
-                        alt="${escapeHTML(project.title)} project preview"
-                        loading="lazy"
-                    >
-
-                    <div class="project-info">
-                        <h3>${escapeHTML(project.title)}</h3>
-
-                        <p>${escapeHTML(project.description)}</p>
-
-                        <div class="project-technologies">
-                            ${(project.technologies || []).map(technology => `
-                                <span>${escapeHTML(technology)}</span>
-                            `).join("")}
-                        </div>
-
-                        ${projectLink
-                            ? `<a href="${escapeHTML(projectLink)}"
-                                  target="_blank"
-                                  rel="noopener noreferrer">
-                                  View Project
-                               </a>`
-                            : `<span class="project-pending">
-                                  Project link coming soon
-                               </span>`
-                        }
-                    </div>
-                </article>
-            `;
-        }).join("");
-    }
-
-    searchInput.addEventListener("input", () => {
-        displayProjects(searchInput.value);
-    });
-
-    displayProjects();
-}
-
-// ==========================================
-// 6. EDUCATION SECTION
-// ==========================================
 
 function renderEducation(education) {
-    const educationContent = document.getElementById("education-content");
+    const row = (label, value) =>
+        `<div class="hero-card-row"><span>${label}</span><strong>${clean(value)}</strong></div>`;
 
-    educationContent.innerHTML = `
-        <h2>Education</h2>
+    get("education").innerHTML = education.map(school => `
+        <article class="hero-card">
+            <div class="hero-card-heading">
+                <div class="hero-card-icon" aria-hidden="true">${CAP_ICON}</div>
+                <h2>Education</h2>
+            </div>
+            <div class="hero-card-status">
+                <span class="status-dot"></span> ${clean(school.status)}
+            </div>
+            ${row("Institution", `${school.institution} - ${school.campus}`)}
+            ${row("Program", school.degree)}
+            ${row("Year Level", school.yearLevel)}
+            ${row("Academic Period", school.period)}
+            ${row("Location", school.location)}
+            <p class="education-description">${clean(school.description)}</p>
+        </article>
+    `).join("");
+}
 
-        <div class="education-list">
-            ${education.map(record => `
-                <article class="education-card">
-                    <h3>${escapeHTML(record.institution)}</h3>
-                    <p>${escapeHTML(record.campus)}</p>
-                    <p>${escapeHTML(record.location)}</p>
-                    <h4>${escapeHTML(record.degree)}</h4>
-                    <p>${escapeHTML(record.yearLevel)}</p>
-                    <p>${escapeHTML(record.status)}</p>
+function renderAbout(info) {
+    get("about-content").innerHTML = `
+        <div class="about-image">
+            <img class="profile-photo" src="${clean(info.profileImage)}" alt="Portrait of ${clean(info.name)}">
+        </div>
+        <div class="about-details">
+            <h2>About Me</h2>
+            <div class="about-card"><p>${clean(info.about)}</p></div>
+        </div>
+    `;
+}
+
+function renderProjectButtons(project) {
+    let buttons = "";
+
+    if (project.liveDemo) {
+        buttons += externalLink(project.liveDemo, "Live Demo", "project-link");
+    }
+    if (project.sourceCode) {
+        buttons += externalLink(project.sourceCode, "Source Code", "project-link");
+    }
+
+    // Shows the project link if it is different from the other links
+    if (project.link !== project.liveDemo && project.link !== project.sourceCode) {
+        buttons += externalLink(project.link, "View Project", "project-link");
+    }
+
+    return buttons;
+}
+
+function renderProjects(projects) {
+    get("projects-content").innerHTML = `
+        <h2>Projects</h2>
+        <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+        <p id="project-count" aria-live="polite"></p>
+        <div class="projects-grid">
+            ${projects.map(project => `
+                <article class="project-card"
+                    data-search="${clean(`${project.title} ${project.description} ${project.technologies.join(" ")}`)}">
+                    <img class="project-image" src="${clean(project.image)}"
+                        alt="${clean(project.title)} project screenshot">
+                    <div class="project-info">
+                        <h3>${clean(project.title)}</h3>
+                        <p>${clean(project.description)}</p>
+                        <div class="tech-tags">
+                            ${project.technologies.map(tech => `<span>${clean(tech)}</span>`).join("")}
+                        </div>
+                        <div class="project-buttons">${renderProjectButtons(project)}</div>
+                    </div>
                 </article>
             `).join("")}
         </div>
     `;
 }
 
-// ==========================================
-// 7. CONTACT SECTION
-// ==========================================
-
-function renderContact(personalInfo, socialLinks) {
-    const contactContent = document.getElementById("contact-content");
-
-    contactContent.innerHTML = `
-        <h2>Get In Touch</h2>
-
-        <p>Feel free to connect with me!</p>
-
-        <p>
-            Email:
-            <a href="mailto:${escapeHTML(personalInfo.email)}">
-                ${escapeHTML(personalInfo.email)}
-            </a>
-        </p>
-
-        <div class="social-links">
-            ${socialLinks.map(social => {
-                const url = safeLink(social.url);
-
-                return url ? `
-                    <a href="${escapeHTML(url)}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        ${escapeHTML(social.platform)}
-                    </a>
-                ` : "";
-            }).join("")}
+function renderSkills(skills) {
+    get("skills-content").innerHTML = `
+        <h2>Skills</h2>
+        <div class="skills-grid">
+            ${skills.map(skill => `
+                <article class="skill-card">
+                    <h3>${clean(skill.category)}</h3>
+                    <ul>${skill.items.map(item => `<li>${clean(item)}</li>`).join("")}</ul>
+                </article>
+            `).join("")}
         </div>
     `;
 }
 
-// ==========================================
-// 8. FOOTER
-// ==========================================
+function renderContact(info, socialLinks) {
+    const label = (svg, text) =>
+        `<span class="contact-icon" aria-hidden="true">${svg}</span><span>${clean(text)}</span>`;
 
-function renderFooter(personalInfo) {
-    const footerContent = document.getElementById("footer-content");
-
-    footerContent.innerHTML = `
-        <p>
-            &copy; ${new Date().getFullYear()}
-            ${escapeHTML(personalInfo.name)}.
-            All rights reserved.
-        </p>
+    get("contact-content").innerHTML = `
+        <h2>Get in Touch</h2>
+        <div class="social-links">
+            <a href="mailto:${clean(info.email)}">${label(EMAIL_ICON, info.email)}</a>
+            ${socialLinks.map(link => externalLink(link.url, label(LINK_ICON, link.platform))).join("")}
+        </div>
     `;
 }
 
-// ==========================================
-// 9. IMAGE ERROR HANDLING
-// ==========================================
+function renderFooter(info) {
+    get("footer-content").innerHTML =
+        `<p>&copy; ${new Date().getFullYear()} ${clean(info.name)}. All rights reserved.</p>`;
+}
 
-function handleImageErrors() {
-    document.querySelectorAll("img").forEach(image => {
-        image.addEventListener("error", () => {
-            image.hidden = true;
+/* ===== 3. INTERACTIVE FEATURES ===== */
+
+// 1. Project search
+function setupSearch() {
+    const search = get("project-search");
+    const cards = document.querySelectorAll(".project-card");
+
+    function filterProjects() {
+        const term = search.value.toLowerCase().trim();
+        let count = 0;
+
+        cards.forEach(card => {
+            const matches = card.dataset.search.toLowerCase().includes(term);
+            card.hidden = !matches;
+            if (matches) count++;
         });
+
+        get("project-count").textContent = `${count} project${count === 1 ? "" : "s"} found`;
+    }
+
+    search.addEventListener("input", filterProjects);
+    filterProjects();
+}
+
+// 2. Mobile menu
+function setupMobileMenu() {
+    const button = get("menu-toggle");
+    const links = get("nav-links");
+
+    button.addEventListener("click", () => {
+        const isOpen = links.classList.toggle("active");
+        button.setAttribute("aria-expanded", isOpen);
+    });
+
+    links.addEventListener("click", () => {
+        links.classList.remove("active");
+        button.setAttribute("aria-expanded", false);
     });
 }
 
-// ==========================================
-// 10. MOBILE NAVIGATION
-// ==========================================
+// 3. Dark / light mode
+function setupThemeToggle() {
+    const button = get("theme-toggle");
 
-function setupMobileNavigation() {
-    const menuToggle = document.getElementById("menu-toggle");
-    const navigation = document.getElementById("nav-links");
-
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navigation.classList.toggle("nav-open");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-    });
-
-    navigation.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navigation.classList.remove("nav-open");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
+    button.addEventListener("click", () => {
+        const isLight = document.body.classList.toggle("light-mode");
+        button.textContent = isLight ? "☾" : "☀";
+        button.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
     });
 }
 
-// ==========================================
-// 11. BACK TO TOP BUTTON
-// ==========================================
-
+// 4. Back to top
 function setupBackToTop() {
-    const button = document.createElement("button");
-
-    button.id = "back-to-top";
-    button.type = "button";
-    button.textContent = "↑";
-    button.setAttribute("aria-label", "Back to top");
-
-    document.body.appendChild(button);
+    const button = get("back-to-top");
 
     window.addEventListener("scroll", () => {
         button.hidden = window.scrollY < 300;
     });
 
     button.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
     });
 }
 
-// ==========================================
-// 12. LOAD PORTFOLIO DATA
-// ==========================================
+/* ===== 4. LOAD THE JSON ===== */
 
 async function loadPortfolio() {
-    const loadingMessage = document.getElementById("loading-message");
-    const errorMessage = document.getElementById("error-message");
-    const portfolioContent = document.getElementById("portfolio-content");
-
     try {
         const response = await fetch("data/portfolio.json");
 
         if (!response.ok) {
-            throw new Error("Failed to load portfolio data.");
+            throw new Error("Unable to retrieve portfolio data.");
         }
 
         const data = await response.json();
 
-        // Render all portfolio sections
         renderHero(data.personalInfo);
-        renderAbout(data.personalInfo);
-        renderSkills(data.skills);
-        renderProjects(data.projects);
         renderEducation(data.education);
+        renderAbout(data.personalInfo);
+        renderProjects(data.projects);
+        renderSkills(data.skills);
         renderContact(data.personalInfo, data.socialLinks);
         renderFooter(data.personalInfo);
+        setupSearch();
 
-        // Set up additional features
-        setupMobileNavigation();
-        setupBackToTop();
-        handleImageErrors();
-
-        // Show the completed portfolio
-        loadingMessage.hidden = true;
-        portfolioContent.hidden = false;
-
+        get("portfolio-content").hidden = false;
     } catch (error) {
-        console.error("Error loading portfolio:", error);
-
-        loadingMessage.hidden = true;
-        errorMessage.hidden = false;
+        console.error("Portfolio loading error:", error);
+        get("error-message").hidden = false;
     }
+
+    get("loading-message").hidden = true;
 }
 
-// Start the application
+setupMobileMenu();
+setupThemeToggle();
+setupBackToTop();
 loadPortfolio();

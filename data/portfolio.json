@@ -1,101 +1,105 @@
-
 {
-  "personalInfo": {
-    "name": "Rowena Cubillas",
-    "title": "BS Information Technology Student",
-    "tagline": "Committed to building technology that improves efficiency and creates meaningful value.",
-    "about": "Hi! I'm Rowena Cubillas, a Bachelor of Science in Information Technology student with a strong interest in software development. I'm curious about how technology works and how it can be used to solve real-world problems. I enjoy exploring new technologies, developing useful and efficient systems, and continuously challenging myself to learn and improve. I value collaboration, adaptability, and persistence, and I'm committed to building technology that improves efficiency and creates meaningful value.",
-    "email": "rowenacubillas8@gmail.com",
-    "profileImage": "images/profile.jpg"
-  },
-
-  "socialLinks": [
-    {
-      "platform": "GitHub",
-      "url": "https://github.com/wena8"
+    "personalInfo": {
+        "name": "Rowena Cubillas",
+        "title": "BS Information Technology Student",
+        "tagline": "Committed to building technology that improves efficiency and creates meaningful value.",
+        "about": "I am a second-year BSIT student at Caraga State University with a strong interest in software development and emerging technologies. I enjoy learning how technology works and exploring ways to use it to solve real-world problems. I am particularly interested in artificial intelligence and cybersecurity, and I aim to develop the technical skills and experience needed to contribute to meaningful technology projects.",
+        "email": "rowenacubillas8@gmail.com",
+        "profileImage": "images/profile.jpg"
     },
-    {
-      "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/rowena-cubillas-28364822a/"
-    }
-  ],
-
-  "skills": [
-    {
-      "category": "Programming Languages",
-      "items": [
-        "Java",
-        "JavaScript",
-        "C"
-      ]
-    },
-    {
-      "category": "Web Development",
-      "items": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "JSON"
-      ]
-    },
-    {
-      "category": "Technical and Professional Skills",
-      "items": [
-        "Problem-Solving",
-        "Analytical Thinking",
-        "Team Collaboration",
-        "Adaptability",
-        "Debugging and Testing",
-        "Object-Oriented Programming",
-        "Responsibility",
-        "Continuous Learning"
-      ]
-    }
-  ],
-
-  "education": [
-    {
-      "institution": "Caraga State University",
-      "campus": "Main Campus",
-      "location": "Butuan City, Philippines",
-      "degree": "Bachelor of Science in Information Technology",
-      "yearLevel": "2nd Year Student",
-      "status": "Currently Pursuing"
-    }
-  ],
-
-  "projects": [
-    {
-      "title": "PurrFectBites",
-      "description": "A Java-based food ordering system that allows customers to browse menu items, customize their orders, choose between delivery and pickup, and select from different payment methods.",
-      "image": "images/purrfectbites.png",
-      "technologies": [
-        "Java"
-      ],
-      "link": ""
-    },
-    {
-      "title": "Student Records Viewer",
-      "description": "A web-based application that retrieves 25 student records from a JSON file and dynamically displays them in a table. It includes real-time searching, sorting, program and year-level filtering, record counts, reset functionality, and pagination.",
-      "image": "images/student-records-viewer.png",
-      "technologies": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "JSON"
-      ],
-      "link": ""
-    },
-    {
-      "title": "Basic Calculator",
-      "description": "A browser-based calculator built using HTML, CSS, and JavaScript. It performs addition, subtraction, multiplication, and division, supports decimal calculations, and handles division-by-zero errors.",
-      "image": "images/basic-calculator.png",
-      "technologies": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "link": ""
-    }
-  ]
+    "socialLinks": [
+        {
+            "platform": "GitHub",
+            "url": "https://github.com/wena8"
+        },
+        {
+            "platform": "LinkedIn",
+            "url": "https://www.linkedin.com/in/rowena-cubillas-28364822a/"
+        }
+    ],
+    "skills": [
+        {
+            "category": "Programming Languages",
+            "items": [
+                "Java",
+                "JavaScript",
+                "C"
+            ]
+        },
+        {
+            "category": "Web Development",
+            "items": [
+                "HTML5",
+                "CSS3",
+                "JavaScript",
+                "JSON"
+            ]
+        },
+        {
+            "category": "Technical and Professional Skills",
+            "items": [
+                "Problem-Solving",
+                "Analytical Thinking",
+                "Team Collaboration",
+                "Adaptability",
+                "Debugging and Testing",
+                "Object-Oriented Programming",
+                "Communication",
+                "Time Management",
+                "Responsibility",
+                "Continuous Learning"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "Caraga State University",
+            "campus": "Main Campus",
+            "location": "Butuan City, Philippines",
+            "degree": "Bachelor of Science in Information Technology",
+            "yearLevel": "2nd Year Student",
+            "status": "Currently Pursuing",
+            "description": "Currently pursuing a Bachelor of Science in Information Technology.",
+            "period": "2025 - Present"
+        }
+    ],
+    "projects": [
+        {
+            "title": "PurrFectBites",
+            "description": "A Java-based food ordering system collaboratively developed by Rowena Cubillas and Jan Serrano. It allows customers to browse menu items, customize their orders, choose between delivery and pickup, and select from different payment methods.",
+            "image": "images/project1.jpg",
+            "technologies": [
+                "Java"
+            ],
+            "sourceCode": "https://github.com/wena8/PurrFectBites",
+            "link": "https://github.com/wena8/PurrFectBites"
+        },
+        {
+            "title": "Student Records Viewer",
+            "description": "A web-based application that retrieves 25 student records from a JSON file and dynamically displays them in a table. It includes real-time searching, sorting, program and year-level filtering, record counts, reset functionality, and pagination.",
+            "image": "images/project2.jpg",
+            "technologies": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "JSON"
+            ],
+            "liveDemo": "https://wena8.github.io/Student-Records-Viewer/",
+            "sourceCode": "https://github.com/wena8/Student-Records-Viewer",
+            "link": "https://wena8.github.io/Student-Records-Viewer/"
+        },
+        {
+            "title": "Basic Calculator",
+            "description": "A browser-based calculator built using HTML, CSS, and JavaScript. It performs addition, subtraction, multiplication, and division, supports decimal calculations, and handles division-by-zero errors.",
+            "image": "images/project3.jpg",
+            "technologies": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+            "liveDemo": "https://wena8.github.io/Basic-Calculator",
+            "sourceCode": "https://github.com/wena8/Basic-Calculator",
+            "link": "https://wena8.github.io/Basic-Calculator"
+        }
+    ]
 }
